@@ -57,7 +57,7 @@ async def main() -> None:
                     }
                 }
             ).then(
-                lambda _: VacationResponse.get()
+                VacationResponse.get()
             )
         )
         changed, got = response.expect_all()

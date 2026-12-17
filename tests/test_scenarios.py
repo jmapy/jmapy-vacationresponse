@@ -63,7 +63,7 @@ def test_go_away_for_the_holidays(server: FakeVacationResponseServer) -> None:
                         VacationResponse.html_body: "<p>Back on 4 January.</p>",
                     },
                 },
-            ).then(lambda _: VacationResponse.get()),
+            ).then(VacationResponse.get()),
         )
         changed, got = response.expect_all()
         assert changed.updated == {"singleton": None}
@@ -154,7 +154,7 @@ def test_change_the_message_and_nothing_else(
             VacationResponse.set(
                 update={"singleton": {VacationResponse.text_body: "New text"}},
             ).then(
-                lambda _: VacationResponse.get(
+                VacationResponse.get(
                     properties=[VacationResponse.text_body, VacationResponse.subject],
                 ),
             ),
@@ -223,7 +223,7 @@ def test_dates_are_kept_to_the_second(server: FakeVacationResponseServer) -> Non
         response = await session.execute(
             VacationResponse.set(
                 update={"singleton": {VacationResponse.from_date: start}},
-            ).then(lambda _: VacationResponse.get()),
+            ).then(VacationResponse.get()),
         )
         _, got = response.expect_all()
         (vacation,) = got.list

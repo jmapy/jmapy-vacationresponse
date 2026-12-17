@@ -54,7 +54,7 @@ Turn it on for the holidays
                }
            }
        ).then(
-           lambda _: VacationResponse.get()
+           VacationResponse.get()
        )
    )
    changed, got = response.expect_all()
